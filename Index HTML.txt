@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محقق الليل: ثلاث قضايا</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e6df;--card:#f7f3e8;--fg:#1d2430;--mut:#5b6472;--acc:#a8322b;--bd:#cfc8b4;--ink:#24506b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11171f;--card:#1b232e;--fg:#ece6d6;--mut:#9aa4b2;--acc:#e0584e;--bd:#2f3a49;--ink:#7fb4d4}}
+:root[data-theme="dark"]{--bg:#11171f;--card:#1b232e;--fg:#ece6d6;--mut:#9aa4b2;--acc:#e0584e;--bd:#2f3a49;--ink:#7fb4d4}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:400 17px/1.8 Tajawal,Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1,h2{font-family:"Aref Ruqaa",serif;margin:0 0 8px;line-height:1.4}
+h1{font-size:2.2rem;color:var(--acc)}h2{font-size:1.45rem}
+.stamp{display:inline-block;border:3px solid var(--acc);color:var(--acc);padding:0 12px;transform:rotate(-4deg);font:700 1.1rem "Aref Ruqaa",serif;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:14px 16px;margin:10px 0}
+.clue{border-inline-start:5px solid var(--acc)}
+.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;font-weight:500;color:var(--fg);background:var(--card);border:1.5px solid var(--fg);border-radius:6px;padding:10px 14px;margin:4px 0;width:100%;text-align:start;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;text-align:center}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit;width:100%;padding:10px;border:1.5px solid var(--fg);border-radius:6px;background:var(--card);color:var(--fg)}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{text-align:center;padding:8px 2px;font-size:.95rem;margin:0}
+.tabs button[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.a{color:var(--ink)}.q{color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.bar{height:10px;background:var(--bd);border-radius:5px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}
+details summary{cursor:pointer;color:var(--ink)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var SB='https://bouumielwjyjbwbkdwcf.supabase.co/rest/v1/scores',KEY='sb_publishable_7ftNQoPVg_hPXt0KsMuV-Q_mwNoK_FM';
+var CASES=[
+{id:2,t:'الياقوتة المسروقة',intro:'اختفت «ياقوتة الواحة» من خزنة الفيلا أثناء حفل خاص. أربعة مشتبهين وساعة قبل أن يغادر الجاني.',
+loc:[['غرفة الخزنة','الخزنة مفتوحة وفارغة.','الخزنة فُتحت بالرمز لا بالكسر. يعرفه صاحب الفيلا وابنه مراد والخبيرة ليلى.'],['حديقة الورود','أرض مبللة وباب خلفي مفتوح.','آثار حذاء مقاس 43 بطين أحمر تتجه إلى الباب الخلفي، ولا طين أحمر إلا في حديقة الورود.'],['المكتب','أوراق مبعثرة ودرج مفتوح.','إنذار أخير من دائن إلى مراد: السداد قبل الجمعة وإلا الحجز على أملاكه.'],['المطبخ','نادية تغسل الأطباق بتوتر.','نادية رأت رجلًا بحقيبة رياضية يخرج من الباب الخلفي الساعة 9:40.']],
+sus:[['سالم','حارس الأمن',0,[['أين كنت وقت السرقة؟','عند البوابة الأمامية. راجعوا الكاميرا.','كاميرا البوابة تثبت وجود سالم هناك من 9:30 إلى 10:00.'],['هل تعرف الرمز؟','أنا حارس، لا أحد يعطيني الأسرار.'],['هل رأيت أحدًا مريبًا؟','الضيوف فقط. الباب الخلفي ليس مسؤوليتي.']]],
+['ليلى','خبيرة المجوهرات',0,[['أين كنتِ وقت السرقة؟','على المنصة أقدّم كلمة عن الياقوتة.','ستون ضيفًا شاهدوا ليلى على المنصة من 9:30 إلى 10:00.'],['هل تعرفين الرمز؟','نعم، فتحت الخزنة معهم قبل الحفل.'],['من تشكّين فيه؟','لا أتهم أحدًا، لكن الجميع كان متوترًا.']]],
+['مراد','ابن صاحب الفيلا',-1,[['أين كنت وقت السرقة؟','في غرفتي، أنام منذ التاسعة.'],['هل خرجت إلى الحديقة؟','لا! لم أغادر غرفتي أبدًا. لماذا تكررون السؤال؟'],['ما مقاس حذائك؟','ثلاثة وأربعون، ونصف الضيوف مثلي.']]],
+['نادية','الطاهية',-1,[['ماذا رأيتِ؟','رجلًا بحقيبة رياضية قرب الباب الخلفي، لكن الإضاءة كانت ضعيفة.'],['هل تعرفين الرمز؟','لا، أدخل المطبخ فقط.'],['هل تخافين من أحد؟','أخاف أن أُتّهم ظلمًا.']]]],
+cul:2,br:'من يؤكد مرتين أنه لم يغادر غرفته دون أن يُسأل في الثانية، يخفي أمرًا. راقب من يبالغ في النفي.',
+ex:'الفاعل مراد: عرف الرمز، ويرتدي مقاس 43، وكان غارقًا في الديون، وكذب بشأن غرفته. أما ليلى وسالم فلكل منهما حجة مؤكدة.',
+ch:[['مراد يهرب بحقيبته نحو الباب الخلفي. أي طريق تسلك؟',[['من الحديقة، فالطين الأحمر يدل على طريقه',1,'أصبت. سبقته إلى الممر.'],['عبر الصالة المزدحمة',0,'علقت بين الضيوف وابتعد.'],['تنتظر قدوم الشرطة',0,'ضاعت دقائق ثمينة.']]],
+['وصل إلى البوابة. ماذا تفعل؟',[['تتصل بسالم ليغلق البوابة الأمامية',1,'أغلق سالم البوابة فحوصر.'],['تطارده على قدميك',0,'أنهكك الركض.'],['تصرخ طالبًا النجدة',0,'تشتت الانتباه.']]],
+['يرمي الحقيبة ليشتتك. ماذا تفعل؟',[['تلتقط الحقيبة ففيها الياقوتة',1,'وجدت الياقوتة داخلها.'],['تلاحقه وتترك الحقيبة',0,'ضاع الدليل مؤقتًا.'],['تنادي الضيوف',0,'لا وقت لذلك.']]]]},
+{id:3,t:'قناع الذهب',intro:'سُرق قناع ذهبي نادر من قاعة العرض في المتحف ليلًا، والكاميرات متوقفة. من فعلها؟',
+loc:[['قاعة العرض','الزجاج سليم والفاترينة فارغة.','فُتحت الفاترينة بمفتاح خاص دون كسر، ومفاتيحها مع الأمين وفريق الصيانة فقط.'],['غرفة المراقبة','شاشات سوداء وسجل مفتوح.','الكاميرات توقفت من 10:15 إلى 10:30 بحجة «صيانة مجدولة» سُجلت برمز فريق الصيانة.'],['ساحة التحميل','باب معدني وأرض إسمنتية.','آثار عجلات عربة صغيرة وبقعة زيت قرب الباب.'],['مكتب الأمين','جدول مهام على الجدار.','الصيانة كانت مجدولة غدًا لا الليلة، وجابر طلب تبديل نوبته إلى هذه الليلة.']],
+sus:[['فؤاد','أمين المتحف',0,[['أين كنت؟','في اجتماع مرئي مع المجلس من 10:00 إلى 11:00.','اجتماع فؤاد المرئي مسجل بالصوت والصورة من 10:00 إلى 11:00.'],['هل معك مفتاح؟','نعم، نسخة واحدة فقط.'],['من يملك رمز الكاميرات؟','مشرف الأمن وفريق الصيانة.']]],
+['هالة','مرشدة سياحية',0,[['أين كنتِ؟','أقود جولة ليلية لوفد من 10:00 إلى 10:45.','خمسة عشر زائرًا يؤكدون أن هالة كانت معهم من 10:00 إلى 10:45.'],['هل تملكين مفتاحًا؟','لا، أنا مرشدة فقط.'],['ماذا سمعتِ؟','صوت عربة في الممر الخلفي.']]],
+['جابر','عامل صيانة',-1,[['أين كنت؟','في غرفة الأدوات أصلح مضخة.'],['لماذا بدّلت نوبتك؟','ظرف عائلي لا أكثر. لماذا هذا السؤال؟'],['هل معك مفتاح؟','كل الفريق لديه نسخة، لست وحدي.']]],
+['زياد','مصوّر صحفي',0,[['أين كنت؟','في البهو أصوّر الزوار.','صور زياد في البهو مؤرخة 10:20، فلا يمكن أن يكون في قاعة العرض.'],['هل معك مفتاح؟','مصوّر ضيف! معي كاميرتي فقط.'],['هل رأيت أحدًا؟','عاملًا يدفع عربة نحو الخلف.']]]],
+cul:2,br:'من يغيّر موعد عمله ثم يبرره بظرف عائلي دون تفاصيل، يستحق المراجعة.',
+ex:'الفاعل جابر: يحمل مفتاح العرض، وأوقف الكاميرات بصيانة مزيفة، وبدّل نوبته، وترك زيت عربته. أما فؤاد وهالة وزياد فلكل منهم حجة موثقة.',
+ch:[['جابر يدفع عربة نحو الخلف. من أين تقطع عليه؟',[['إلى ساحة التحميل فآثار العربة تدل عليها',1,'وصلت قبله.'],['إلى الطابق العلوي',0,'ابتعدت عن طريقه.'],['تنتظر عند البوابة الرئيسية',0,'خرج من الخلف.']]],
+['الكاميرات متوقفة وهو يختفي. ماذا تفعل؟',[['تعيد تشغيلها برمز الصيانة',1,'ظهر على الشاشة يتجه إلى المخرج.'],['تفتش القاعات واحدة واحدة',0,'ضاع الوقت.'],['تطلب من فؤاد الحضور',0,'فؤاد في اجتماعه.']]],
+['يترك العربة ويركض بالقناع. ماذا تفعل؟',[['تتبع قطرات الزيت على الأرض',1,'قادتك إلى مخبئه.'],['تلاحق العربة',0,'العربة فارغة.'],['تنتظر الشرطة',0,'أفلت منك لحظات.']]]]},
+{id:4,t:'الوصفة السرّية',intro:'اختفت وصفة المطعم السرّية من خزنة الشيف قبل افتتاح الصالة بدقائق.',
+loc:[['مكتب الشيف','الخزنة مفتوحة وورقة مفقودة.','الخزنة فُتحت بالرمز لا بالكسر. يعرفه الشيف ورنا وكمال فقط.'],['المخزن البارد','ثلج ذائب وصناديق أسماك.','آثار حذاء جلدي رسمي لامع، أما أحذية المطبخ فمطاطية.'],['الصالة','طاولات مرتبة وهاتف على المنصة.','سجل الهاتف: مكالمة إلى مطعم «النخيل» المنافس الساعة 10:50.'],['موقف السيارات','سيارات قليلة وكاميرا عند المدخل.','الكاميرا صوّرت رجلًا بحقيبة صغيرة يركب سيارة بيضاء. وسيارة كمال وسيارة صلاح بيضاوان.']],
+sus:[['رنا','مساعدة الشيف',0,[['أين كنتِ؟','أعدّ الحلوى أمام ثلاثة طهاة.','ثلاثة طهاة يؤكدون أن رنا كانت في المطبخ الساخن طوال الوقت.'],['هل تعرفين الرمز؟','نعم، الشيف أعطاني إياه.'],['هل أنتِ متوترة؟','الوصفة هي حياتي هنا.']]],
+['كمال','مدير الصالة',-1,[['أين كنت؟','في الصالة أستقبل الحجوزات.'],['هل تعرف الرمز؟','الشيف أبلغني به للطوارئ.'],['هل تتصل بمطاعم أخرى؟','أحيانًا لأعرف الأسعار، وهذا من عملي.']]],
+['صلاح','مورّد الأسماك',0,[['متى غادرت؟','الساعة 10:00 بتوقيع الحارس.','دفتر الحارس يثبت أن صلاح غادر المطعم الساعة 10:00 قبل السرقة.'],['هل تعرف الرمز؟','مورّد فقط، لا أصل إلى المكتب.'],['ما لون سيارتك؟','بيضاء مثل نصف المدينة.']]],
+['مها','ناقدة طعام',1,[['هل تعرفين الرمز؟','لا، أنا ضيفة ناقدة.'],['أين كنتِ؟','على طاولتي أكتب ملاحظاتي.','نادل يؤكد أن مها بقيت على طاولتها حتى 11:00.'],['هل رأيتِ شيئًا؟','حركة كثيرة في الصالة.']]]],
+cul:1,br:'من يحوّل اتصاله بالمنافس إلى «عادة عمل» يحاول تقليل قيمة الدليل.',
+ex:'الفاعل كمال: يعرف الرمز، وحذاؤه رسمي، واتصل بالمنافس، وسيارته بيضاء. رنا وصلاح ومها لكل منهم حجة موثقة.',
+ch:[['كمال يخرج بحقيبة نحو الموقف. ماذا تفعل؟',[['تلحق به فالكاميرا ستسجل سيارته',1,'التقطت الكاميرا لوحته.'],['تفتش الصالة',0,'خرج دون أن يراك أحد.'],['تتصل بصلاح',0,'صلاح غادر قبل ساعة.']]],
+['يشغّل سيارته ويتصل بالمنافس. كيف تعرقله؟',[['تغلق بوابة الموقف وتطلب من رنا استدعاء الشرطة',1,'حوصرت سيارته.'],['تقف أمام السيارة',0,'كاد يدهسك.'],['تنتظر عودته',0,'لن يعود.']]],
+['يحاول رمي الحقيبة. ماذا تفعل؟',[['تلتقط الحقيبة وفيها الوصفة بخط الشيف',1,'الدليل بيدك.'],['تتجاهل الحقيبة وتطارده',0,'الدليل ضاع لحظة.'],['تصور المشهد',0,'لا وقت للتصوير.']]]]}];
+var S;function C(){return CASES[S.ci]}
+function init(){S={scr:'intro',ci:0,tab:'loc',clues:[],visited:[],asked:{},hints:3,used:0,log:[],step:0,wrong:0,cm:0,msg:'',t:12,ord:[],top:undefined,saved:0};loadTop()}
+function has(c){return S.clues.indexOf(c)>-1}
+function add(c){if(!has(c))S.clues.push(c)}
+function go(k,v){S[k]=v;R()}
+function R(){document.getElementById('app').innerHTML=V[S.scr]();window.scrollTo(0,0)}
+function ctext(k){var c=C(),p=k.split(':');return p[0]=='L'?c.loc[+p[1]][2]:c.sus[+p[1]][3][+p[2]][2]}
+function calc(){return Math.max(10,100-20*S.wrong-10*S.used-15*S.cm)}
+function stars(){var s=calc();return s>=80?3:s>=50?2:1}
+async function loadTop(){try{var r=await fetch(SB+'?select=player_name,score,case_id&order=score.desc&limit=8',{headers:{apikey:KEY}});if(!r.ok)throw 0;S.top=await r.json()}catch(e){S.top=null}if(S&&S.scr=='intro')R()}
+async function save(){var n=(document.getElementById('nm').value||'').trim().slice(0,30);if(!n)return;try{var r=await fetch(SB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({case_id:C().id,player_name:n,attempts:Math.min(50,S.wrong+S.cm),score:calc()})});S.saved=r.ok?1:2}catch(e){S.saved=2}R()}
+function pick(i){init();S.ci=i;S.scr='hub';R()}
+function hint(k){if(S.hints<1)return;S.hints--;S.used++;var c=C(),t='';
+ if(k=='h'){var l=c.loc.filter(function(x,i){return S.visited.indexOf(i)<0})[0];t=l?'لم تفحص «'+l[0]+'» بعد. التفاصيل الصغيرة تحكي أكثر من الشهود.':'فحصت كل الأماكن. اربط بين الأدلة واستجوب من لم تسأله بعد.'}
+ if(k=='d'){var o=[];c.sus.forEach(function(s,i){if(s[2]>-1&&has('Q:'+i+':'+s[2]))o.push(s[0])});t=o.length?'القرائن تُخرج '+o.join(' و')+' من دائرة الاتهام. فكّر فيمن بقي.':'لم تجد حجة مؤكدة بعد. ابحث عمن يشهد له آخرون.'}
+ if(k=='b')t=c.br;S.log.unshift({h:'شرلوك هولمز',d:'أوغست دوبان',b:'الأب براون'}[k]+': '+t);R()}
+var V={
+intro:function(){var l=S.top===undefined?'<p class="mut">جارٍ تحميل الترتيب…</p>':S.top===null?'<p class="mut">لوحة الترتيب غير متاحة هنا. تعمل عند فتح اللعبة من موقعها على Vercel.</p>':S.top.length?S.top.map(function(r,i){return '<div>'+(i+1)+'. '+esc(r.player_name)+' — '+r.score+'</div>'}).join(''):'<p class="mut">لا نتائج بعد. كن الأول.</p>';
+ return '<div class="stamp">ملفات سرّية</div><h1>محقق الليل</h1><p>ثلاث قضايا، استجواب، أدلة، وثلاثة محققين مشهورين يساعدونك: شرلوك هولمز وأوغست دوبان والأب براون.</p>'+CASES.map(function(c,i){return '<button onclick="pick('+i+')"><b>'+c.t+'</b><br><span class="mut">'+c.intro+'</span></button>'}).join('')+'<h2 style="margin-top:18px">أفضل المحققين</h2><div class="card">'+l+'</div>'},
+hub:function(){var c=C(),T=[['loc','المكان'],['sus','المشتبهون'],['clu','الأدلة ('+S.clues.length+')'],['det','المحققون']];
+ return '<div class="top"><h2>'+c.t+'</h2><span class="mut">الاستشارات: '+S.hints+'</span></div><p class="mut">'+c.intro+'</p><div class="tabs" role="tablist">'+T.map(function(t){return '<button role="tab" aria-selected="'+(S.tab==t[0])+'" onclick="go(\'tab\',\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>'+V['t_'+S.tab]()+'<hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><button class="p" onclick="go(\'scr\',\'accuse\')">أنا جاهز للاتهام</button><button onclick="init();R()">قائمة القضايا</button>'},
+t_loc:function(){return C().loc.map(function(l,i){var v=S.visited.indexOf(i)>-1;return '<div class="card"><b>'+l[0]+'</b>'+(v?'<p>'+l[1]+'</p><div class="card clue">'+l[2]+'</div>':'<br><button onclick="srch('+i+')">افحص المكان</button>')+'</div>'}).join('')},
+t_sus:function(){return C().sus.map(function(s,si){return '<div class="card"><b>'+s[0]+'</b> <span class="mut">'+s[1]+'</span>'+s[3].map(function(q,i){return S.asked[si+'_'+i]?'<p><span class="q">'+q[0]+'</span><br><span class="a">'+q[1]+'</span></p>':'<button onclick="ask('+si+','+i+')">'+q[0]+'</button>'}).join('')+'</div>'}).join('')},
+t_clu:function(){return S.clues.length?S.clues.map(function(k){return '<div class="card clue">'+ctext(k)+'</div>'}).join(''):'<p class="mut">لا أدلة بعد. افحص الأماكن واستجوب المشتبهين.</p>'},
+t_det:function(){return [['h','شرلوك هولمز','الملاحظة'],['d','أوغست دوبان','الاستنتاج المنطقي'],['b','الأب براون','قراءة النفوس']].map(function(d){return '<div class="card"><b>'+d[1]+'</b> <span class="mut">'+d[2]+'</span><br><button '+(S.hints<1?'disabled':'')+' onclick="hint(\''+d[0]+'\')">استشره</button></div>'}).join('')+(S.log.length?'<h2>ملاحظاتهم</h2>'+S.log.map(function(t){return '<div class="card a">'+t+'</div>'}).join(''):'')},
+accuse:function(){return '<h2>من الفاعل؟</h2><p class="mut">كل اتهام خاطئ يخصم 20 نقطة.</p>'+C().sus.map(function(s,i){return '<button onclick="acc('+i+')">'+s[0]+' — '+s[1]+'</button>'}).join('')+'<button onclick="go(\'scr\',\'hub\')">العودة إلى التحقيق</button>'+(S.msg?'<div class="card clue">'+S.msg+'</div>':'')},
+chase:function(){var c=C().ch[S.step],gap=Math.max(0,Math.min(5,2+S.cm));
+ return '<div class="stamp">مطاردة</div><h2>الخطوة '+(S.step+1)+' من 3</h2><div class="top"><span class="mut">المسافة بينك وبينه: '+gap+'</span><span id="tm" class="mut">'+S.t+' ث</span></div><div class="bar"><i id="bf" style="width:'+(S.t/12*100)+'%"></i></div>'+(S.msg?'<div class="card">'+S.msg+'</div>':'')+'<p>'+c[0]+'</p>'+S.ord.map(function(i){return '<button onclick="chs('+i+')">'+c[1][i][0]+'</button>'}).join('')+'<details class="card"><summary>راجع أدلتك</summary>'+(S.clues.length?S.clues.map(function(k){return '<p>• '+ctext(k)+'</p>'}).join(''):'<p class="mut">لا أدلة.</p>')+'</details>'},
+end:function(){var s=stars(),c=C();var sv=S.saved==1?'<div class="card clue">حُفظت نتيجتك في لوحة الترتيب.</div>':S.saved==2?'<div class="card clue">تعذّر الحفظ هنا. تعمل لوحة الترتيب عند فتح اللعبة من موقعها على Vercel.</div>':'<div class="card"><label for="nm">اسمك في لوحة الترتيب</label><input id="nm" maxlength="30"><button class="p" onclick="save()">احفظ نتيجتي</button></div>';
+ return '<div class="stamp">القضية أُغلقت</div><h1>'+'★'.repeat(s)+'☆'.repeat(3-s)+'</h1><p>'+c.ex+'</p><p class="mut">النتيجة: '+calc()+' من 100. '+S.msg+'</p>'+sv+'<button class="p" onclick="init();R()">قضية أخرى</button>'}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function srch(i){if(S.visited.indexOf(i)<0){S.visited.push(i);add('L:'+i)}R()}
+function ask(si,i){S.asked[si+'_'+i]=1;if(C().sus[si][3][i][2])add('Q:'+si+':'+i);R()}
+function acc(i){if(i==C().cul){S.step=0;S.msg='';startStep()}else{S.wrong++;S.msg='الأدلة لا تدعم اتهام '+C().sus[i][0]+'. راجع حجج المشتبهين.';R()}}
+function startStep(){clearInterval(S.iv);S.scr='chase';S.t=12;S.ord=[0,1,2].sort(function(){return Math.random()-.5});R();S.iv=setInterval(function(){S.t--;var a=document.getElementById('tm'),b=document.getElementById('bf');if(a)a.textContent=S.t+' ث';if(b)b.style.width=(S.t/12*100)+'%';if(S.t<=0)chs(-1)},1000)}
+function chs(i){clearInterval(S.iv);var o=i<0?null:C().ch[S.step][1][i];if(!o||!o[1])S.cm++;S.msg=o?o[2]:'انتهى الوقت وابتعد الهارب.';if(S.step<2){S.step++;startStep()}else{S.msg=(S.cm==0?'مطاردة بلا أخطاء. ':S.cm<3?'قبضت عليه بعد تعثر. ':'كاد يفلت لكنك أمسكت به. ')+S.msg;S.scr='end';R()}}
+init();R();
+</script>
+</body>
+</html>
